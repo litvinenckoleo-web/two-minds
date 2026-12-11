@@ -23,6 +23,9 @@
 - Установлен **Node.js LTS v26.15.0 + npm 11.21.3** (winget `OpenJS.NodeJS.LTS`,
   MSI потребовал подтверждения UAC). Путь `C:\Program Files\nodejs` уже есть в системном PATH,
   но в уже открытом терминале не виден — нужен новый терминал.
+- Исправлена блокировка скриптов PowerShell: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+  (было запрещено, из-за чего `npm` падал с `PSSecurityException` на `npm.ps1`).
+  Проверено в новом процессе: `policy=RemoteSigned`, `node -v` → v26.15.0, `npm -v` → 11.21.3.
 
 ## Что не сделано / блокеры
 
