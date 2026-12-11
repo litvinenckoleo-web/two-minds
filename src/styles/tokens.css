@@ -1,0 +1,202 @@
+/* ==========================================================================
+   TWO MINDS — токены дизайн-системы (DESIGN_SYSTEM.md § 3–6)
+   Уровни: 1 константы → 2 палитра → 3 семантика → 4 темы.
+   Компоненты обращаются только к семантике (--surface-1, --accent, …).
+   ========================================================================== */
+
+:root {
+  /* --- 1. Физические константы --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+
+  --dur-instant: 90ms;
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --dur-scene: 620ms;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-dramatic: cubic-bezier(0.7, 0, 0.2, 1);
+
+  --z-stage: 0;
+  --z-panel: 10;
+  --z-nav: 20;
+  --z-overlay: 40;
+  --z-toast: 60;
+
+  --measure-prose: 62ch;
+  --measure-line: 46ch;
+  --touch-min: 44px;
+
+  /* --- 2. Примитивы палитры (одинаковы для всех тем) --- */
+  --ink-950: #07080b;
+  --ink-900: #0b0d12;
+  --ink-800: #12151c;
+  --ink-700: #1a1f29;
+  --ink-600: #252b37;
+  --ink-500: #38404f;
+  --ink-400: #5a6474;
+  --ink-300: #8a93a3;
+  --ink-200: #b9c0cc;
+  --bone-100: #e8e4da;
+  --bone-50: #f4f1ea;
+
+  --ember-700: #7a1f0e;
+  --ember-600: #b43318;
+  --ember-500: #e2542c;
+  --ember-400: #ff7a4d;
+  --teal-700: #0c3b3a;
+  --teal-600: #12615c;
+  --teal-500: #1e8c82;
+  --teal-400: #3fc0af;
+  --gold-600: #a98a3f;
+  --gold-500: #d8b863;
+  --gold-400: #f0d290;
+  --violet-700: #2a1a47;
+  --violet-600: #4a2c7a;
+  --violet-500: #7a5bb5;
+
+  --signal-red: #ff4d4d;
+  --signal-green: #47d18a;
+  --signal-amber: #ffc24b;
+
+  /* --- Типографика: шкала --- */
+  --text-display-1: clamp(2.5rem, 1.6rem + 4.2vw, 5rem);
+  --text-display-2: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  --text-h1: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-h2: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --text-narrative: clamp(1.0625rem, 1rem + 0.45vw, 1.25rem);
+  --text-caption: 0.8125rem;
+  --text-micro: 0.6875rem;
+}
+
+/* --- 3. Семантика: значения по умолчанию (тема cinematic) --- */
+:root,
+[data-theme='cinematic'] {
+  --bg-base: var(--ink-950);
+  --bg-stage: #0e1117;
+  --surface-1: var(--ink-800);
+  --surface-2: var(--ink-700);
+  --surface-3: var(--ink-600);
+  --border-subtle: rgba(232, 228, 218, 0.12);
+  --border-strong: rgba(232, 228, 218, 0.28);
+  --text-primary: var(--bone-100);
+  --text-secondary: var(--ink-200);
+  --text-muted: var(--ink-300);
+  --accent: var(--ember-500);
+  --accent-ink: #1a0b06;
+  --signal-secret: var(--gold-500);
+  --signal-success: var(--signal-green);
+  --signal-warning: var(--signal-amber);
+  --signal-danger: var(--signal-red);
+  --focus-ring: var(--ember-400);
+  --scrim: rgba(5, 6, 9, 0.68);
+  --grain-opacity: 0.04;
+  --vignette-strength: 0.55;
+  --scanlines-opacity: 0;
+  --scene-duration: 620ms;
+  --stage-aspect: 2.39 / 1;
+  --stage-layout: full;
+  --font-display: 'Unbounded Variable', system-ui, sans-serif;
+  --font-text: 'Manrope Variable', system-ui, sans-serif;
+  --tracking-display: -0.02em;
+}
+
+/* --- 4. Темы --- */
+
+[data-theme='noir'] {
+  --bg-base: #06070a;
+  --bg-stage: #0d0f13;
+  --surface-1: #14171d;
+  --surface-2: #1c2027;
+  --surface-3: #262b34;
+  --border-subtle: rgba(255, 255, 255, 0.2);
+  --border-strong: rgba(255, 255, 255, 0.4);
+  --text-primary: var(--bone-50);
+  --text-secondary: var(--ink-200);
+  --text-muted: var(--ink-300);
+  --accent: var(--bone-100);
+  --accent-ink: #0b0d12;
+  --signal-secret: #c9c4b8;
+  --focus-ring: var(--bone-50);
+  --grain-opacity: 0.09;
+  --vignette-strength: 0.75;
+  --radius-xs: 0px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --stage-layout: split;
+  --font-display: 'Unbounded Variable', system-ui, sans-serif;
+  --font-text: 'Literata Variable', Georgia, serif;
+  --tracking-display: 0.06em;
+  --scene-duration: 160ms;
+}
+
+[data-theme='vn'] {
+  --bg-base: #0b0908;
+  --bg-stage: #14100e;
+  --surface-1: #1b1613;
+  --surface-2: #241d19;
+  --surface-3: #2f261f;
+  --border-subtle: rgba(240, 210, 144, 0.18);
+  --border-strong: rgba(240, 210, 144, 0.36);
+  --text-primary: var(--bone-50);
+  --text-secondary: #ded5c6;
+  --text-muted: #a89d8c;
+  --accent: var(--gold-500);
+  --accent-ink: #23180a;
+  --signal-secret: var(--violet-500);
+  --focus-ring: var(--gold-400);
+  --grain-opacity: 0.03;
+  --vignette-strength: 0.35;
+  --radius-md: 8px;
+  --radius-pill: 999px;
+  --stage-layout: vn;
+  --stage-aspect: 3 / 2;
+  --font-display: 'Literata Variable', Georgia, serif;
+  --font-text: 'Literata Variable', Georgia, serif;
+  --tracking-display: 0;
+  --scene-duration: 320ms;
+}
+
+[data-theme='system'] {
+  --bg-base: #05080a;
+  --bg-stage: #070e10;
+  --surface-1: #0a1416;
+  --surface-2: #0e1c1f;
+  --surface-3: #132528;
+  --border-subtle: rgba(63, 192, 175, 0.22);
+  --border-strong: rgba(63, 192, 175, 0.45);
+  --text-primary: #d4f5ef;
+  --text-secondary: #8fc9c1;
+  --text-muted: #6a9c95;
+  --accent: var(--teal-400);
+  --accent-ink: #04110f;
+  --signal-secret: var(--signal-amber);
+  --focus-ring: var(--teal-400);
+  --grain-opacity: 0;
+  --vignette-strength: 0.2;
+  --scanlines-opacity: 1;
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --stage-layout: dashboard;
+  --stage-aspect: 16 / 9;
+  --font-display: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-text: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --tracking-display: 0.04em;
+  --scene-duration: 90ms;
+}

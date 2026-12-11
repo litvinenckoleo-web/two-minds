@@ -1,0 +1,252 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* ==========================================================================
+   Tailwind v4 читает CSS-переменные как источник правды (DESIGN_SYSTEM § 10):
+   утилиты генерируются из семантических токенов, тема меняется атрибутом.
+   ========================================================================== */
+@theme {
+  --color-base: var(--bg-base);
+  --color-stage: var(--bg-stage);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-ink: var(--text-primary);
+  --color-ink-soft: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-secret: var(--signal-secret);
+  --color-ok: var(--signal-success);
+  --color-warn: var(--signal-warning);
+  --color-danger: var(--signal-danger);
+  --color-focus: var(--focus-ring);
+
+  --font-display: var(--font-display);
+  --font-text: var(--font-text);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-pill: var(--radius-pill);
+
+  --ease-out-quint: var(--ease-out);
+  --ease-dramatic: var(--ease-dramatic);
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: var(--font-text);
+    font-size: var(--text-body);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  /* Фокус виден всегда (DESIGN_SYSTEM § 9) */
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+/* ==========================================================================
+   Атмосферные слои: не более трёх одновременно, все pointer-events: none
+   ========================================================================== */
+@layer components {
+  .tm-atmosphere {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Зерно плёнки */
+  .tm-grain {
+    position: absolute;
+    inset: -20%;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+
+  /* Виньетка */
+  .tm-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse at 50% 40%,
+      transparent 35%,
+      rgba(0, 0, 0, var(--vignette-strength)) 100%
+    );
+  }
+
+  /* Скан-линии для темы system */
+  .tm-scanlines {
+    position: absolute;
+    inset: 0;
+    opacity: var(--scanlines-opacity);
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(63, 192, 175, 0.06) 0 1px,
+      transparent 1px 3px
+    );
+  }
+
+  /* Сцена: раскладка берётся из токена --stage-layout */
+  .tm-stage {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    background: var(--bg-stage);
+    overflow: hidden;
+  }
+
+  .tm-stage[data-layout='full'] {
+    grid-template-areas: 'art' 'body';
+    grid-template-rows: auto 1fr;
+  }
+
+  .tm-stage[data-layout='split'] {
+    grid-template-areas: 'art body';
+    grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  }
+
+  .tm-stage[data-layout='vn'] {
+    grid-template-areas: 'art' 'body';
+    grid-template-rows: 62fr 38fr;
+    min-height: 60dvh;
+  }
+
+  .tm-stage[data-layout='dashboard'] {
+    grid-template-areas: 'art' 'body';
+    grid-template-rows: auto 1fr;
+    border-style: double;
+    border-width: 3px;
+  }
+
+  @media (max-width: 767px) {
+    /* На телефоне любая тема становится одноколоночной (DESIGN_SYSTEM § 8) */
+    .tm-stage[data-layout='split'] {
+      grid-template-areas: 'art' 'body';
+      grid-template-columns: none;
+      grid-template-rows: auto 1fr;
+    }
+  }
+
+  .tm-stage-art {
+    grid-area: art;
+    position: relative;
+    aspect-ratio: var(--stage-aspect);
+    background: linear-gradient(150deg, var(--surface-2), var(--bg-stage) 55%, var(--surface-1));
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .tm-stage-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--scrim), transparent 65%);
+  }
+
+  .tm-stage-body {
+    grid-area: body;
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  /* Метка-микротипографика */
+  .tm-micro {
+    font-size: var(--text-micro);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tm-prose {
+    max-width: var(--measure-prose);
+    font-size: var(--text-narrative);
+    line-height: 1.7;
+    color: var(--text-primary);
+  }
+
+  .tm-line {
+    max-width: var(--measure-line);
+    line-height: 1.7;
+    color: var(--text-primary);
+  }
+}
+
+/* Переход по цвету при смене темы — только если движение не отключено */
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  .tm-stage,
+  .tm-stage-art {
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      border-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

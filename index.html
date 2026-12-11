@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru" data-theme="cinematic">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>TWO MINDS — истории на двоих</title>
+    <meta
+      name="description"
+      content="Совместные интерактивные истории на двоих: один экран у вас, другой у партнёра."
+    />
+    <script>
+      // Тема ставится до первого кадра, иначе на старте мелькнёт чужая палитра
+      // (DESIGN_SYSTEM § 13, пункт 9).
+      (function () {
+        var themes = ['cinematic', 'noir', 'vn', 'system'];
+        var theme = 'cinematic';
+        try {
+          var saved = window.localStorage.getItem('tm.theme');
+          if (saved && themes.indexOf(saved) !== -1) theme = saved;
+        } catch (e) {
+          /* приватный режим — остаётся тема по умолчанию */
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Для игры нужен включённый JavaScript.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
